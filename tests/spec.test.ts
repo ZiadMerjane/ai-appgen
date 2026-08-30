@@ -23,6 +23,9 @@ describe("ensureSpecDefaults", () => {
       name: "Inventory",
       auth: { emailPassword: true },
     });
+    if ("error" in result) {
+      throw new Error(`expected a valid spec, got PlannerError: ${result.error}`);
+    }
     expect(result.entities[0]?.fields.length).toBeGreaterThan(0);
     expect(result.pages.length).toBeGreaterThan(0);
   });
