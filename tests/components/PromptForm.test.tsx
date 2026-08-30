@@ -21,7 +21,7 @@ const planResponse = {
 };
 
 describe("PromptForm", () => {
-  let fetchMock: vi.Mock;
+  let fetchMock: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     fetchMock = vi.fn();

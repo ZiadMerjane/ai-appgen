@@ -1,5 +1,9 @@
 # AI AppGen
 
+**[Live demo →](https://ai-appgen.vercel.app)**
+
+![AI AppGen landing page](DOCS/screenshot-landing.jpg)
+
 AI AppGen turns a plain-English prompt into a production-ready Next.js + Supabase project. The workflow is split into planner, generator, and exporter APIs with a landing page that orchestrates the pipeline.
 
 ## Quickstart
@@ -90,5 +94,19 @@ The planner is deterministic (temperature 0) and returns a validated JSON spec. 
 1. Enter a prompt on the landing page and run **Plan** to preview the JSON spec.
 2. Click **Generate** to scaffold the app under `/generated/<slug>`.
 3. Download the ZIP or open the folder locally to continue development.
+
+## Known limitations
+
+- Turbopack build emits two warnings about `lib/fsx.ts` / `lib/generator.ts` doing dynamic
+  filesystem access (`path.join(process.cwd(), ...)`), which causes the whole project to be
+  traced into the server output. Not fixed here — the code needs review to confirm the dynamic
+  path is safe to scope down before touching it.
+- `pnpm audit` currently reports 48 remaining moderate/high advisories (down from 84), mostly in
+  build-tooling transitive dependencies (`vite`, `postcss`, `rollup`, etc. via Next.js/ESLint's
+  own dependency tree) that require breaking major-version bumps to fully clear.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 Happy hacking!
